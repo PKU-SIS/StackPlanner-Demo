@@ -191,9 +191,32 @@ def worker(directory, not_before, timeout):
     )
 
 
+def read_queries(path: Path, parser: argparse.ArgumentParser) -> dict[int, dict]:
+    if not path.is_file():
+        parser.error(f"Query file not found: {path}. Supply a JSONL file with --queries.")
+    queries = {}
+    with path.open(encoding="utf-8") as stream:
+        for line_no, line in enumerate(stream, 1):
+            if not line.strip():
+                continue
+            try:
+                query = json.loads(line)
+            except json.JSONDecodeError as exc:
+                parser.error(f"{path}:{line_no}: invalid JSON ({exc.msg})")
+            if not isinstance(query, dict) or type(query.get("id")) is not int:
+                parser.error(f"{path}:{line_no}: expected an integer id")
+            if not isinstance(query.get("prompt"), str) or not query["prompt"].strip():
+                parser.error(f"{path}:{line_no}: expected a non-empty prompt")
+            if query["id"] in queries:
+                parser.error(f"{path}:{line_no}: duplicate query id {query['id']}")
+            queries[query["id"]] = query
+    return queries
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--queries", type=Path, default=ROOT / "query.jsonl", help="JSONL file with integer id and prompt fields")
     parser.add_argument("--ids", default="31,11,97")
     parser.add_argument("--not-before", required=True)
     parser.add_argument("--timeout", type=int, default=1500)
@@ -268,9 +291,17 @@ def main():
     if args.worker:
         worker(out, gate, args.timeout)
         return
+    try:
+        ids = [int(x) for x in args.ids.split(",")]
+    except ValueError:
+        parser.error("--ids requires comma-separated integer IDs")
+    if len(set(ids)) != len(ids):
+        parser.error("--ids contains duplicate IDs")
+    queries = read_queries(args.queries, parser)
+    missing = sorted(set(ids) - queries.keys())
+    if missing:
+        parser.error(f"Missing query IDs in {args.queries}: {missing}")
     out.mkdir(parents=True, exist_ok=False)
-    ids = [int(x) for x in args.ids.split(",")]
-    queries = {q["id"]: q for q in map(json.loads, (ROOT / "query.jsonl").read_text().splitlines())}
     dump(
         out / "manifest.json",
         dict(

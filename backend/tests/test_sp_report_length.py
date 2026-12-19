@@ -361,19 +361,58 @@ def test_budget_patch_goes_through_native_acceptance_and_preserves_old_version(t
     assert Path(old_ref["path"]).read_bytes() == old_text
 
 
+@pytest.mark.parametrize(
+    "data,ids,error",
+    [
+        (None, "11", "Query file not found"),
+        ("{", "11", "invalid JSON"),
+        ('{"id":true,"prompt":"a"}', "11", "integer id"),
+        ('{"id":11}', "11", "non-empty prompt"),
+        ('{"id":11,"prompt":"a"}\n{"id":11,"prompt":"b"}', "11", "duplicate query id"),
+        ('{"id":11,"prompt":"a"}', "11,12", "Missing query IDs"),
+        ('{"id":11,"prompt":"a"}', "11,11", "duplicate IDs"),
+        ('{"id":11,"prompt":"a"}', "abc", "comma-separated integer IDs"),
+    ],
+)
+def test_runner_rejects_invalid_input_before_creating_output(tmp_path, data, ids, error):
+    import subprocess
+
+    script = Path(__file__).resolve().parents[1] / "scripts/evaluate_report_full.py"
+    queries = tmp_path / "queries.jsonl"
+    if data is not None:
+        queries.write_text(data, encoding="utf-8")
+    destination = tmp_path / "prepared"
+    result = subprocess.run(
+        [
+            sys.executable, str(script), "--queries", str(queries), "--ids", ids,
+            "--output", str(destination), "--not-before", "2026-11-04T00:00:00+00:00",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert result.returncode == 2
+    assert error in result.stderr
+    assert not destination.exists()
+
+
 def test_runner_prepares_length_experiment_without_model_calls(tmp_path):
     import subprocess
 
     root = Path(__file__).resolve().parents[2]
     destination = tmp_path / "prepared"
+    queries = tmp_path / "queries.jsonl"
+    prompt = "Compare two synthetic report outlines."
+    queries.write_text(json.dumps({"id": 11, "prompt": prompt}) + "\n", encoding="utf-8")
     result = subprocess.run(
-        [sys.executable, str(root / "backend/scripts/evaluate_report_full.py"), "--ids", "11", "--output", str(destination), "--not-before", "2026-11-04T00:00:00+00:00", "--word-length", "10000", "12000", "15000"],
+        [sys.executable, str(root / "backend/scripts/evaluate_report_full.py"), "--queries", str(queries), "--ids", "11", "--output", str(destination), "--not-before", "2026-11-04T00:00:00+00:00", "--word-length", "10000", "12000", "15000"],
         cwd=root,
         capture_output=True,
         text=True,
         timeout=30,
     )
     assert result.returncode == 0, result.stderr
+    assert (destination / "11/request.md").read_text() == prompt
     query = json.loads((destination / "11/query.json").read_text())
     assert query["report_length"]["target_words"] == 12000
     assert json.loads((destination / "manifest.json").read_text())["report_length"]["counter_version"] == COUNTER_VERSION

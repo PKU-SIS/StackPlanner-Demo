@@ -56,10 +56,15 @@ def test_default_writer_packet_keeps_existing_targets(tmp_path):
 def test_runner_prepares_lower_target_without_api_calls(tmp_path):
     root = Path(__file__).resolve().parents[2]
     destination = tmp_path / "prepared-lower"
+    queries = tmp_path / "queries.jsonl"
+    prompt = "Compare two synthetic report outlines."
+    queries.write_text(json.dumps({"id": 31, "prompt": prompt}) + "\n", encoding="utf-8")
     result = subprocess.run(
         [
             sys.executable,
             str(root / "backend/scripts/evaluate_report_full.py"),
+            "--queries",
+            str(queries),
             "--ids",
             "31",
             "--output",
@@ -79,6 +84,7 @@ def test_runner_prepares_lower_target_without_api_calls(tmp_path):
         timeout=30,
     )
     assert result.returncode == 0, result.stderr
+    assert (destination / "31/request.md").read_text() == prompt
     contract = json.loads((destination / "31/query.json").read_text())["report_length"]
     assert contract["writer_target_percent"] == 40
     assert (contract["min_words"], contract["target_words"], contract["max_words"]) == (10000, 12000, 15000)

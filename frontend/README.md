@@ -1,5 +1,7 @@
 # DeerFlow Frontend
 
+> For StackPlanner Demo, follow the [demo setup](../README.md) or [中文快速开始](../docs/quickstart-zh.md). Use `pnpm replay` for local playback or `pnpm live` with the authenticated Gateway. The guide below describes upstream DeerFlow.
+
 Like the original DeerFlow 1.0, we would love to give the community a minimalistic and easy-to-use web interface with a more modern and flexible architecture.
 
 ## Tech Stack

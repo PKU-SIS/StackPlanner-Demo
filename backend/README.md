@@ -1,5 +1,7 @@
 # DeerFlow Backend
 
+> For StackPlanner Demo, follow the [demo setup](../README.md) or [中文快速开始](../docs/quickstart-zh.md). From the repository root, `./scripts/demo-gateway.sh` starts the authenticated Gateway on port 8001 with [the live profile](../examples/live.example.yaml). Playback runs without the Gateway. The guide below describes upstream DeerFlow.
+
 DeerFlow is a LangGraph-based AI super agent with sandbox execution, persistent memory, and extensible tool integration. The backend enables AI agents to execute code, browse the web, manage files, delegate tasks to subagents, and retain context across conversations - all in isolated, per-thread environments.
 
 ---
