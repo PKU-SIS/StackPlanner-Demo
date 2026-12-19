@@ -5,20 +5,19 @@ This file documents the only **un-executed** test cases from
 
 ## Why this gap exists
 
-The release validation environment (sg_dev: `10.251.229.92`) **does not have
-a Docker daemon installed**. The TC-DOCKER cases are container-runtime
+The release validation environment **does not have a Docker daemon installed**. The TC-DOCKER cases are container-runtime
 behavior tests that need an actual Docker engine to spin up
 `docker/docker-compose.yaml` services.
 
 ```bash
-$ ssh sg_dev "which docker; docker --version"
+$ ssh validation-host "which docker; docker --version"
 # (empty)
 # bash: docker: command not found
 ```
 
 All other test plan sections were executed against either:
 - The local dev box (Mac, all services running locally), or
-- The deployed sg_dev instance (gateway + frontend + nginx via SSH tunnel)
+- The deployed validation-host instance (gateway + frontend + nginx via SSH tunnel)
 
 ## Cases not executed
 
@@ -34,16 +33,16 @@ All other test plan sections were executed against either:
 ## Coverage already provided by non-Docker tests
 
 The **auth-relevant** behavior in each Docker case is already exercised by
-the test cases that ran on sg_dev or local:
+the test cases that ran on validation-host or local:
 
 | Docker case | Auth behavior covered by |
 |---|---|
-| TC-DOCKER-01 (volume persistence) | TC-REENT-01 on sg_dev (admin row survives gateway restart) — same SQLite file, just no container layer between |
+| TC-DOCKER-01 (volume persistence) | TC-REENT-01 on validation-host (admin row survives gateway restart) — same SQLite file, just no container layer between |
 | TC-DOCKER-02 (session persistence) | TC-API-02/03/06 (cookie roundtrip), plus TC-REENT-04 (multi-cookie) — JWT verification is process-state-free, container restart is equivalent to `pkill uvicorn && uv run uvicorn` |
 | TC-DOCKER-03 (per-worker rate limit) | TC-GW-04 + TC-REENT-09 (single-worker rate limit + 5min expiry). The cross-worker divergence is an architectural property of the in-memory dict; no auth code path differs |
 | TC-DOCKER-04 (IM channels use internal auth) | Code-level: `app/channels/manager.py` creates the `langgraph_sdk` client with `create_internal_auth_headers()` plus CSRF cookie/header, so channel workers do not rely on browser cookies |
 | TC-DOCKER-05 (credential surfacing) | `reset_admin` writes `.deer-flow/admin_initial_credentials.txt` with mode 0600 and logs only the path — the only Docker-unique step is whether the bind mount projects this path onto the host, which is a `docker compose` config check, not a runtime behavior change |
-| TC-DOCKER-06 (Gateway embedded runtime container) | Section 七 7.2 covered by TC-GW-01..05 + Section 二 (Gateway auth flow on sg_dev) — same Gateway code, container is just a packaging change |
+| TC-DOCKER-06 (Gateway embedded runtime container) | Section 七 7.2 covered by TC-GW-01..05 + Section 二 (Gateway auth flow on validation-host) — same Gateway code, container is just a packaging change |
 
 ## Reproduction steps when Docker becomes available
 

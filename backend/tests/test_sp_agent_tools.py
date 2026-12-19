@@ -2217,7 +2217,7 @@ def test_think_label_middleware_does_not_persist_file_listing_or_success_noise()
                 ToolMessage(content="-rw-r--r-- report.md", tool_call_id="ls-1", name="ls"),
                 ToolMessage(content="Successfully presented files", tool_call_id="present-1", name="present_files"),
                 ToolMessage(content="# Skill documentation\nUse the chart generator.", tool_call_id="read-1", name="read_file"),
-                ToolMessage(content="-rw-rw-r-- 1 jxk jxk 78993 /mnt/user-data/outputs/chart.png", tool_call_id="bash-1", name="bash"),
+                ToolMessage(content="-rw-rw-r-- 1 user user 78993 /mnt/user-data/outputs/chart.png", tool_call_id="bash-1", name="bash"),
                 AIMessage(content="已完成", id="ai-3"),
             ]
         },
