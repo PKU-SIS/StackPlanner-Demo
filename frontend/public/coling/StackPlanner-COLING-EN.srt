@@ -1,0 +1,109 @@
+1
+00:00:00,220 --> 00:00:04,219
+As research grows, how can agents
+keep track of what's still missing?
+
+2
+00:00:04,450 --> 00:00:07,340
+How can they reuse lessons from past projects?
+
+3
+00:00:08,000 --> 00:00:11,253
+StackPlanner gives its research team two kinds of memory.
+
+4
+00:00:12,250 --> 00:00:14,969
+Let's follow an analyst preparing a report.
+
+5
+00:00:15,680 --> 00:00:21,215
+The analyst asks whether to use low-code or
+build a purchasing approval system from scratch.
+
+6
+00:00:23,120 --> 00:00:26,415
+Central assigns a Researcher to gather evidence.
+
+7
+00:00:27,550 --> 00:00:32,531
+The Outline agent checks delivery speed,
+maintenance, and exit costs separately.
+
+8
+00:00:33,400 --> 00:00:36,887
+Central sends three evidence gaps back to the Researcher.
+
+9
+00:00:37,450 --> 00:00:40,162
+Three Writers draft sections in parallel.
+
+10
+00:00:40,550 --> 00:00:46,277
+One draft repeats a heading. After a retry,
+the system assembles all seven drafts.
+
+11
+00:00:48,320 --> 00:00:51,039
+The finished report cites thirty-two sources.
+
+12
+00:00:52,350 --> 00:00:56,392
+One question remains.
+How much would it cost to switch platforms?
+
+13
+00:00:57,150 --> 00:01:00,957
+The report draws on estimates from two migration providers.
+
+14
+00:01:01,280 --> 00:01:06,282
+The analyst asks which sources support
+these estimates, and how reliable they are.
+
+15
+00:01:07,120 --> 00:01:10,010
+Brilworks reports on ten of its own projects.
+
+16
+00:01:11,050 --> 00:01:15,561
+The second quote covers apps with up to
+forty screens and known integrations.
+
+17
+00:01:16,300 --> 00:01:19,958
+Given that uncertainty, how can the team reduce its risks?
+
+18
+00:01:20,550 --> 00:01:24,976
+The analyst selects the original
+report and asks for three short tips.
+
+19
+00:01:25,180 --> 00:01:29,585
+Only the passage on exit costs changes. The rest stays intact.
+
+20
+00:01:30,180 --> 00:01:32,878
+Task memory tracks work within one task.
+
+21
+00:01:33,560 --> 00:01:36,898
+For a handoff, Central pops the three latest records.
+
+22
+00:01:37,670 --> 00:01:41,029
+It pushes one summary and keeps the user's request.
+
+23
+00:01:42,220 --> 00:01:46,987
+Experience memory carries lessons
+across tasks through reusable skills.
+
+24
+00:01:47,450 --> 00:01:52,857
+Here, the Outline agent loaded a skill for
+checking each part of a question separately.
+
+25
+00:01:54,400 --> 00:01:58,040
+StackPlanner. From research to reports, and beyond.

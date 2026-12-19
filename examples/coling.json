@@ -1,0 +1,147 @@
+{
+  "title": "Low-code versus conventional development for internal purchasing approvals",
+  "turns": [
+    {
+      "turn": 1,
+      "mode": "origin",
+      "base": null,
+      "result": "V1",
+      "prompt": "Compare low-code and conventional development for internal purchasing approvals. How do delivery speed, maintenance and exit costs differ? Write the report in English. Separate empirical studies from vendor claims, include a section on exit costs and give practical recommendations.",
+      "report_sha256": "10a63f432d3da2ecdff1a800672fd22558227df5cb529b52170300312f08ff88",
+      "references": 32,
+      "writing_tasks": 7,
+      "evidence_gaps": 3
+    },
+    {
+      "turn": 2,
+      "mode": "read_only",
+      "base": "V1",
+      "result": null,
+      "prompt": "Use only this report and its saved sources. Which two references support the cost analysis? Explain one limitation of each in English, in under 100 words. No edits or new searches.",
+      "sources": {
+        "S104": 22,
+        "S111": 25
+      }
+    },
+    {
+      "turn": 3,
+      "mode": "revision",
+      "base": "V1",
+      "result": "V2",
+      "prompt": "In the exit costs section, add one brief paragraph beginning \"Exit checklist:\" on exporting data, documenting approval rules and testing connectors before migration. Label it as advice. Keep all other text and citations unchanged. No new searches. Write in English.",
+      "report_sha256": "e39b5e7ebfe426bf3f2b5134f7b4d6cfe50f0d75eb21fe1ed29ce569df088b92",
+      "changed_section": "Exit costs"
+    },
+    {
+      "turn": 4,
+      "mode": "revision",
+      "base": "V1",
+      "result": "V3",
+      "prompt": "At the end of the exit costs section, add a short subsection titled “Reducing Platform Exit Risks”. Use the existing evidence to give three practical recommendations in English. Write one concise bullet each for data, workflow and integration portability, with bold labels. Preserve all other text and citations. No new searches.",
+      "report_sha256": "52b4162591ff7792c7af2b3bc1218908c7db0e3fef142775a41964532f9b9d70",
+      "changed_section": "Exit costs"
+    },
+    {
+      "turn": 5,
+      "mode": "revision",
+      "base": "V1",
+      "result": "V4",
+      "prompt": "Add “Reducing Platform Exit Risks” at the end of Exit costs. Give three practical recommendations with bold labels for data, workflow and integration portability. Use one sentence of at most 16 words per bullet. Cover data exports, approval rules and connector tests. Use existing evidence and preserve the rest of the report.",
+      "report_sha256": "3f2f0b7800582e7f493cca3b9c61db49e084e1527391d178078edab69576e463",
+      "changed_section": "Exit costs",
+      "bullet_labels": [
+        "Data portability",
+        "Workflow portability",
+        "Integration portability"
+      ]
+    }
+  ],
+  "separate_handoff": {
+    "before": [
+      [
+        "central",
+        "replan"
+      ],
+      [
+        "central",
+        "replan"
+      ],
+      [
+        "central",
+        "replan"
+      ],
+      [
+        "central",
+        "finish"
+      ],
+      [
+        "central",
+        "summarize"
+      ],
+      [
+        "human",
+        "user_request"
+      ],
+      [
+        "central",
+        "delegate"
+      ],
+      [
+        "writer",
+        "observe"
+      ],
+      [
+        "central",
+        "finish"
+      ],
+      [
+        "central",
+        "summarize"
+      ],
+      [
+        "human",
+        "user_request"
+      ],
+      [
+        "central",
+        "delegate"
+      ],
+      [
+        "writer",
+        "observe"
+      ],
+      [
+        "central",
+        "finish"
+      ],
+      [
+        "human",
+        "user_request"
+      ],
+      [
+        "central",
+        "delegate"
+      ],
+      [
+        "writer",
+        "observe"
+      ],
+      [
+        "central",
+        "finish"
+      ]
+    ],
+    "pop": 3,
+    "after_count": 16,
+    "events": [
+      "sp.memory.popped",
+      "sp.memory.condensed",
+      "sp.memory.summary_committed"
+    ]
+  },
+  "skills": {
+    "Researcher": "report-research",
+    "Outline": "report-outline",
+    "Writer": "report-node-writing"
+  }
+}

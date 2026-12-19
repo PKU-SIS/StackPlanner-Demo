@@ -44,3 +44,6 @@ Makefile text eol=lf
 
 # Keep historical snapshot checksums across checkout.
 deliveries/** -text
+
+# Keep the submitted subtitles byte-for-byte identical on every platform.
+frontend/public/coling/*.srt -text
