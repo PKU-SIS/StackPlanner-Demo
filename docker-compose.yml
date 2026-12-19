@@ -1,0 +1,13 @@
+services:
+  replay:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      target: prod
+      args:
+        STACKPLANNER_REPLAY_ONLY: "1"
+    environment:
+      STACKPLANNER_REPLAY_ONLY: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports:
+      - "127.0.0.1:3000:3000"

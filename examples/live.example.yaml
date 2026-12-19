@@ -1,0 +1,53 @@
+# Local StackPlanner report profile. Pass the key only to the Gateway process.
+config_version: 20
+database:
+  backend: sqlite
+memory:
+  enabled: false
+  token_counting: char
+models:
+  - name: deepseek-flash
+    display_name: DeepSeek Flash
+    use: deerflow.models.patched_deepseek:PatchedChatDeepSeek
+    model: deepseek-flash
+    base_url: https://api.deepseek.com/v1
+    api_key: $DEEPSEEK_API_KEY
+    max_tokens: 8192
+    max_retries: 1
+    request_timeout: 180
+    supports_thinking: true
+    supports_vision: false
+    supports_reasoning_effort: false
+    when_thinking_enabled:
+      extra_body:
+        thinking:
+          type: enabled
+    when_thinking_disabled:
+      extra_body:
+        thinking:
+          type: disabled
+sandbox:
+  use: deerflow.sandbox.local:LocalSandboxProvider
+  allow_host_bash: false
+tool_groups:
+  - name: web
+  - name: file:read
+  - name: file:write
+tools:
+  - name: web_search
+    group: web
+    use: deerflow.community.deepseek_tools.tools:web_search_tool
+    api_key: $DEEPSEEK_API_KEY
+    timeout: 30
+    max_results: 10
+  - name: web_fetch
+    group: web
+    use: deerflow.community.deepseek_tools.tools:web_fetch_tool
+    api_key: $DEEPSEEK_API_KEY
+    timeout: 30
+  - {name: ls, group: 'file:read', use: 'deerflow.sandbox.tools:ls_tool'}
+  - {name: read_file, group: 'file:read', use: 'deerflow.sandbox.tools:read_file_tool'}
+  - {name: glob, group: 'file:read', use: 'deerflow.sandbox.tools:glob_tool', max_results: 200}
+  - {name: grep, group: 'file:read', use: 'deerflow.sandbox.tools:grep_tool', max_results: 100}
+  - {name: write_file, group: 'file:write', use: 'deerflow.sandbox.tools:write_file_tool'}
+  - {name: str_replace, group: 'file:write', use: 'deerflow.sandbox.tools:str_replace_tool'}
